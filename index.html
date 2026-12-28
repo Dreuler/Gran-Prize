@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gran Prize GP: carreras arcade</title>
+<meta name="description" content="Gran Prize GP, juego de carreras arcade: cuatro autos, dos pistas y derrapes. Conoce los autos, las pistas y los controles.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Gran Prize GP">
+<meta property="og:description" content="Cuatro autos, dos pistas y derrapes entre luces de neón.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/img-7621.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M9 7h7l7 9-7 9H9l7-9z' fill='%23c8f52a'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Página de un juego de carreras arcade: fichas de cuatro autos con video y estadísticas, y opciones de accesibilidad como texto grande, alto contraste, menos movimiento y lectura en voz alta.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="skip" href="#autos">Saltar a los autos</a>
+
+<div class="barra">
+  <a class="marca" href="#inicio">Gran Prize <b>GP</b></a>
+  <button id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav aria-label="Principal" id="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#pistas">Pistas</a>
+    <a href="#jugar">Cómo jugar</a>
+    <a href="#planes">Planes</a>
+    <a href="#ajustes">Configuración</a>
+    <a class="destacado" href="#demo">Solicitar demo</a>
+    <button id="leerp">Leer pantalla</button>
+  </nav>
+</div>
+
+<section class="vista" id="inicio">
+  <header class="portada">
+    <img id="hero" src="media/img-7621.jpg" width="1344" height="756" fetchpriority="high" alt="Selva 4x4, Turbo Fuego, Fantasma y Rayo Neón alineados en la oscuridad">
+    <div class="titulo">
+      <h1>Gran Prize <span>GP</span></h1>
+    </div>
+    <div class="acciones">
+      <a class="go" href="#autos">Elegir mi auto</a>
+      <a class="go alterno" href="#demo">Solicitar demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="banda color" id="autos" aria-labelledby="t-autos">
+      <div class="ancho">
+        <div class="cabeza">
+          <h2 id="t-autos">Elige tu auto</h2>
+          <p>Toca un auto o usa las flechas ← → del teclado.</p>
+        </div>
+        <article class="ficha" id="ficha">
+          <div class="cine">
+            <video id="v" muted loop playsinline></video>
+            <button id="play">Reproducir videos</button>
+          </div>
+          <div class="datos">
+            <h3 id="n"></h3>
+            <p id="d"></p>
+            <div id="s"></div>
+            <button id="leer">Leer en voz alta</button> <span id="av" role="status"></span>
+          </div>
+        </article>
+        <div id="tabs" role="group" aria-label="Elegir auto"></div>
+      </div>
+    </section>
+
+    <section class="banda" id="pistas" aria-labelledby="t-pistas">
+      <div class="ancho">
+        <div class="cabeza">
+          <h2 id="t-pistas">Dos pistas</h2>
+          <p>Tres vueltas contra tres rivales.</p>
+        </div>
+        <div class="pistas">
+          <article>
+            <div class="maqueta" data-maqueta="ovalo" data-giro="20">
+              <img src="media/pista-ovalo.jpg" width="1280" height="720" loading="lazy" alt="Vista aérea del Gran Óvalo de noche, con las farolas encendidas alrededor del circuito">
+              <canvas role="img" aria-label="Maqueta 3D de Gran Óvalo. Usa las flechas para girarla y las teclas más y menos para acercarla."></canvas>
+              <span class="pista-uso" aria-hidden="true">Arrastra para girar</span>
+              <div class="zoom"><button type="button" data-zoom="-" aria-label="Alejar Gran Óvalo">−</button><button type="button" data-zoom="+" aria-label="Acercar Gran Óvalo">+</button></div>
+            </div>
+            <h3>Gran Óvalo</h3>
+            <p>Circuito ancho y rápido, con curvas largas. Ideal para empezar.</p>
+          </article>
+          <article>
+            <div class="maqueta" data-maqueta="arcoiris" data-giro="-35" data-estrellas>
+              <img src="media/pista-arcoiris.jpg" width="1280" height="720" loading="lazy" alt="Vista aérea del Arcoíris Espacial, una cinta de colores flotando entre estrellas">
+              <canvas role="img" aria-label="Maqueta 3D de Arcoíris Espacial. Usa las flechas para girarla y las teclas más y menos para acercarla."></canvas>
+              <span class="pista-uso" aria-hidden="true">Arrastra para girar</span>
+              <div class="zoom"><button type="button" data-zoom="-" aria-label="Alejar Arcoíris Espacial">−</button><button type="button" data-zoom="+" aria-label="Acercar Arcoíris Espacial">+</button></div>
+            </div>
+            <h3>Arcoíris Espacial</h3>
+            <p>Pista estrecha, con curvas cerradas y dos saltos. ¡No te caigas!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="banda color" id="jugar" aria-labelledby="t-jugar">
+      <div class="ancho">
+        <h2 id="t-jugar">Así se juega</h2>
+        <div class="bloque">
+          <div class="foto"><img src="media/juego.jpg" width="1280" height="720" loading="lazy" alt="Teclado con las teclas del juego señaladas: W y flecha arriba aceleran; S y flecha abajo frenan; A, D y las flechas de los lados giran; Shift derrapa; R vuelve al checkpoint; Esc pausa"></div>
+          <dl class="teclas">
+            <div><dt><kbd>W</kbd> <kbd>↑</kbd></dt><dd>Acelerar</dd></div>
+            <div><dt><kbd>S</kbd> <kbd>↓</kbd></dt><dd>Frenar y reversa</dd></div>
+            <div><dt><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Girar</dd></div>
+            <div><dt><kbd>Shift</kbd></dt><dd>Derrapar al girar</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Volver al checkpoint</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Pausa</dd></div>
+          </dl>
+        </div>  
+      </div>
+    </section>
+
+    <section class="banda festival" aria-labelledby="t-festival">
+      <div class="ancho">
+        <h2 class="gigante" id="t-festival">Que empiece el festival</h2>
+        <p class="entrada">Cuatro autos, luces de neón y carreras arcade pensadas para jugar sin complicaciones.</p>
+        <div class="bloque">
+          <div class="foto"><img src="media/img-84844.jpg" width="1100" height="618" loading="lazy" alt="Turbo Fuego corriendo en un túnel con flechas naranjas"></div>
+          <div>
+            <h3>Sal disparado con Turbo Fuego</h3>
+            <p>Motor a la vista y un gran alerón. Nadie arranca con más fuerza, pero cada curva te va a exigir precisión.</p>
+          </div>
+        </div>
+        <div class="bloque inv">
+          <div class="foto"><img src="media/img-223031.jpg" width="1100" height="618" loading="lazy" alt="Selva 4x4 corriendo en un túnel con flechas verdes"></div>
+          <div>
+            <h3>Un estilo para cada piloto</h3>
+            <p>Del impulso del Turbo Fuego al giro del Selva 4x4: encuentra tu forma de correr.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pista" aria-labelledby="t-pista">
+      <img src="media/img-353482.jpg" width="1100" height="618" loading="lazy" alt="Rayo Neón en un túnel con flechas azules">
+      <div class="ancho">
+        <h2 id="t-pista">Pisa a fondo</h2>
+        <p>Prueba el juego en Windows o Android.</p>
+        <a class="go" href="#demo">Solicitar demo</a>
+      </div>
+    </section>
+     <section class =" banda" id = "requisitos" aria-labelledby="t-requisitos">
+      <div class="ancho">
+        <div class="cabeza">
+          <h2 id="t-requistos">Requisitos del Juego</h2>
+          <p> Valores estimados, pedientes de prueba.</p>
+          </div>
+          <h3> Windows</h3>
+          <div class ="tabla" tabindex ="0" role=" region"aria-label="Requisitos de Windows">
+            <table>
+              <thead>
+                <tr><td></td><th scope="col">Mínimos (720p, 30 FPS)</th><th scope="col">Recomendados (1080p, 60 FPS)</th></tr>
+                <tr><th scope= "row"> Sistema</th><td>Windos 10 de 64bits</td><td>Windows 10 u 11 de 64 bits</td></tr>
+             <tr><th scope="row">Procesador</th><td>Core i3 de 4.ª gen. o Ryzen 3 1200</td><td>Core i5 de 8.ª gen. o Ryzen 5 2600</td></tr>
+              <tr><th scope="row">Memoria RAM</th><td>4 GB</td><td>8 GB</td></tr>
+              <tr><th scope="row">Gráficos</th><td>Intel HD 4600 (DirectX 11)</td><td>GTX 1050 o RX 560</td></tr>
+              <tr><th scope="row">Espacio libre</th><td>1 GB</td><td>2 GB en SSD</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Android</h3>
+        <div class="tabla" tabindex="0" role="region" aria-label="Requisitos para Android">
+          <table>
+            <thead>
+              <tr><td></td><th scope="col">Mínimos (30 FPS)</th><th scope="col">Recomendados (60 FPS)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sistema</th><td>Android 8</td><td>Android 11 o superior</td></tr>
+              <tr><th scope="row">Procesador</th><td>Snapdragon 660 o similar</td><td>Snapdragon 730, Helio G99 o superior</td></tr>
+              <tr><th scope="row">Memoria RAM</th><td>3 GB</td><td>6 GB</td></tr>
+              <tr><th scope="row">Gráficos</th><td>OpenGL ES 3.0</td><td>Vulkan</td></tr>
+              <tr><th scope="row">Espacio libre</th><td>1 GB</td><td>2 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+     </section>
+
+    <section class="banda rosa" aria-labelledby="t-manera">
+      <div class="ancho centro">
+        <h2 id="t-manera">Juega a tu manera</h2>
+        <p>Cambia el tamaño de letra, el contraste y el movimiento, o deja que la página se lea en voz alta.</p>
+        <div class="fila">
+          <a class="lima" href="#ajustes">Ajustar la página</a>
+          <a class="lima" href="#planes">Comparar planes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<section class="vista" id="demo" hidden>
+  <main class="pagina demo">
+    <div class="ancho dos">
+      <div>
+        <h1>Solicitar demo</h1>
+        <p>Completa tus datos para probar el juego. Es una simulación: nada se envía.</p>
+      </div>
+      <form class="caja" id="fd">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Correo<input type="email" name="correo" required autocomplete="email"></label>
+        <label>Plataforma<select name="pl"><option>Windows</option><option>Android</option></select></label>
+        <button class="go">Solicitar demo</button>
+        <p id="okd" role="status"></p>
+      </form>
+    </div>
+  </main>
+</section>
+
+<section class="vista" id="planes" hidden>
+  <main class="pagina banda color">
+    <div class="ancho">
+      <h1>Planes de compra</h1>
+      <p>Precios de ejemplo. No se realiza ningún cobro.</p>
+      <div class="tabla" tabindex="0" role="region" aria-label="Comparación de planes">
+        <table>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Novato<span class="precio">$0</span></th>
+              <th scope="col">Piloto<span class="precio">$4.99</span></th>
+              <th scope="col" class="top">Campeón<span class="precio">$9.99</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Fantasma</th><td data-si></td><td data-si></td><td data-si></td></tr>
+            <tr><th scope="row">Turbo Fuego, Rayo Neón y Selva 4x4</th><td data-no></td><td data-si></td><td data-si></td></tr>
+            <tr><th scope="row">Pistas</th><td>1</td><td>2</td><td>2</td></tr>
+            <tr><th scope="row">Colores exclusivos</th><td data-no></td><td data-no></td><td data-si></td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td><button data-p="Novato" aria-label="Elegir Novato">Elegir</button></td>
+              <td><button data-p="Piloto" aria-label="Elegir Piloto">Elegir</button></td>
+              <td><button data-p="Campeón" aria-label="Elegir Campeón">Elegir</button></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p id="okp" role="status"></p>
+    </div>
+  </main>
+</section>
+
+<section class="vista" id="ajustes" hidden>
+  <main class="pagina banda">
+    <div class="ancho">
+      <h1>Configuración y perfil</h1>
+      <div class="opcion">
+        <h2>Perfil</h2>
+        <div>
+          <label>Nombre de jugador<input id="alias" maxlength="20"></label>
+          <p>Plan elegido: <strong id="miplan">Ninguno</strong></p>
+        </div>
+      </div>
+      <div class="opcion">
+        <h2>Tema de color</h2>
+        <div class="fila" role="group" aria-label="Tema de color">
+          <button data-t="">Festival</button><button data-t="claro">Claro</button><button data-t="oscuro">Oscuro</button><button data-t="alto">Alto contraste</button>
+        </div>
+      </div>
+      <div class="opcion">
+        <h2>Tamaño de letra</h2>
+        <div class="fila" role="group" aria-label="Tamaño de letra">
+          <button data-z="90">Pequeña</button><button data-z="100">Normal</button><button data-z="125">Grande</button>
+        </div>
+      </div>
+      <div class="opcion">
+        <h2>Lectura y movimiento</h2>
+        <div>
+          <div class="fila"><button data-c="lect" aria-pressed="false">Lectura espaciada</button><button data-c="quieto" aria-pressed="false">Sin movimiento</button></div>
+          <p>Con teclado: <kbd>Tab</kbd> avanza y <kbd>Enter</kbd> activa.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer><div class="ancho"><span class="marca">Gran Prize <b>GP</b></span><p>Proyecto en desarrollo.</p></div></footer>
+<script src="app.js"></script>
+<script src="maqueta.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>
