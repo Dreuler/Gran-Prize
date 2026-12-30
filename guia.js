@@ -21,7 +21,8 @@
     #guia{position:fixed;right:12px;bottom:0;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:1rem/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
     #guia-caja,#guia-avatar{pointer-events:auto}
     #guia-caja{width:min(280px,80vw);background:#fff;color:#14213d;border:3px solid #14213d;border-top:10px solid #e10600;border-radius:4px 16px 4px 16px;padding:12px}
-    #guia-caja[hidden]{display:none}
+    #guia[hidden],#guia-caja[hidden]{display:none}
+    @media(max-width:700px){#guia #guia-avatar img{width:72px}}
     #guia-caja p{margin:0 0 10px;color:inherit}
     #guia button{cursor:pointer;font:inherit}
     #guia-caja button{margin:0 6px 6px 0;padding:8px 12px;background:#ffd60a;color:#14213d;border:2px solid #14213d;border-radius:6px}
@@ -83,6 +84,26 @@
     }, ms);
   }
   boton.onclick = () => abrir(caja.hidden);
+  // Solo aparece en Inicio, y se puede ocultar aquí o en Configuración
+  const ajuste = document.getElementById("verguia");
+  let visible = true;
+  try { visible = localStorage.getItem("gpn-guia") !== "no"; } catch (e) {}
+  function colocar() {
+    raiz.hidden = !visible || document.getElementById("inicio").hidden;
+    ajuste?.setAttribute("aria-pressed", visible);
+  }
+  function verGuia(si) {
+    visible = si;
+    try { localStorage.setItem("gpn-guia", si ? "si" : "no"); } catch (e) {}
+    colocar();
+  }
+  const ocultar = document.createElement("button");
+  ocultar.textContent = "Ocultar guía";
+  ocultar.onclick = () => verGuia(false);
+  caja.lastElementChild.append(ocultar);
+  if (ajuste) ajuste.onclick = () => verGuia(!visible);
+  new MutationObserver(colocar).observe(document.getElementById("inicio"), { attributes: true, attributeFilter: ["hidden"] });
+  colocar();
   if (innerWidth < 700) abrir(false); // en el celular empieza cerrada para no tapar la página
   else recoger(9000);
   for (const src of Object.values(IMG)) new Image().src = src; // para que cambien sin parpadeo

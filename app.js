@@ -44,6 +44,8 @@ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 function callar(){window.speechSynthesis?.cancel();$('leerp').textContent='Leer pantalla'}
 $('leerp').onclick=()=>{if(!window.speechSynthesis){$('leerp').textContent='Lectura no disponible';return}if(speechSynthesis.speaking){callar();return}
 const u=new SpeechSynthesisUtterance(document.querySelector('.vista:not([hidden])').innerText);u.lang='es-ES';u.onend=callar;$('leerp').textContent='Detener lectura';speechSynthesis.speak(u)};
+// Lleva al contenido de la pantalla actual, sin cambiar de página
+document.querySelector('.skip').onclick=e=>{e.preventDefault();const h=document.querySelector('.vista:not([hidden]) h1');h.tabIndex=-1;h.scrollIntoView({block:'center'});h.focus({preventScroll:true})};
 addEventListener('hashchange',ruta);on=!P.quieto;aplicar();carga(0);ruta();
 // El video solo corre mientras se ve
 if(window.IntersectionObserver)new IntersectionObserver(e=>{enVista=e[e.length-1].isIntersecting;play()}).observe($('v'));

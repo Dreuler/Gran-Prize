@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gran Prize GP: carreras arcade</title>
-<meta name="description" content="Gran Prize GP, juego de carreras arcade: cuatro autos, dos pistas y derrapes. Conoce los autos, las pistas y los controles.">
+<meta name="description" content="Gran Prize GP, juego de carreras arcade: cuatro autos, seis pistas y derrapes. Conoce los autos, las pistas y los controles.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Gran Prize GP">
-<meta property="og:description" content="Cuatro autos, dos pistas y derrapes entre luces de neón.">
+<meta property="og:description" content="Cuatro autos, seis pistas y derrapes entre luces de neón.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="media/img-7621.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M9 7h7l7 9-7 9H9l7-9z' fill='%23c8f52a'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<a class="skip" href="#autos">Saltar a los autos</a>
+<a class="skip" href="#inicio">Saltar al contenido</a>
 
 <div class="barra">
   <a class="marca" href="#inicio">Gran Prize <b>GP</b></a>
@@ -80,7 +80,7 @@
     <section class="banda" id="pistas" aria-labelledby="t-pistas">
       <div class="ancho">
         <div class="cabeza">
-          <h2 id="t-pistas">Dos pistas</h2>
+          <h2 id="t-pistas">Seis pistas</h2>
           <p>Tres vueltas contra tres rivales.</p>
         </div>
         <div class="pistas">
@@ -104,6 +104,26 @@
             <h3>Arcoíris Espacial</h3>
             <p>Pista estrecha, con curvas cerradas y dos saltos. ¡No te caigas!</p>
           </article>
+          <article>
+            <img src="media/pista-volcan.jpg" width="1280" height="720" loading="lazy" alt="Recta del Volcán Infernal, entre rocas agrietadas y lava">
+            <h3>Volcán Infernal</h3>
+            <p>Rocas y lava a los lados del asfalto, con un salto en el recorrido.</p>
+          </article>
+          <article>
+            <img src="media/pista-glaciar.jpg" width="1280" height="720" loading="lazy" alt="Pista nevada del Glaciar Boreal entrando en un túnel de hielo">
+            <h3>Glaciar Boreal</h3>
+            <p>Nieve, pinos, un túnel de hielo y un salto.</p>
+          </article>
+          <article>
+            <img src="media/pista-templo.jpg" width="1280" height="720" loading="lazy" alt="Pista de piedra del Templo del Faraón entre palmeras y rocas">
+            <h3>Templo del Faraón</h3>
+            <p>Pista de piedra entre palmeras y ruinas del desierto, con un salto.</p>
+          </article>
+          <article>
+            <img src="media/pista-dulce.jpg" width="1280" height="720" loading="lazy" alt="Pista rosa del Reino Dulce entre colinas de caramelo">
+            <h3>Reino Dulce</h3>
+            <p>Colinas de caramelo, piruletas y un salto.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -112,16 +132,19 @@
       <div class="ancho">
         <h2 id="t-jugar">Así se juega</h2>
         <figure class="gameplay">
-          <video id="gameplay" controls playsinline preload="none" width="1280" height="720" poster="media/gameplay.jpg" src="media/gameplay.mp4" aria-label="Gameplay desde la cabina: salida y persecución en el Gran Óvalo, y curvas y salto en el Arcoíris Espacial"></video>
-          <figcaption>Imágenes del juego: Turbo Fuego en el Gran Óvalo y Rayo Neón en el Arcoíris Espacial.</figcaption>
+          <video id="gameplay" controls playsinline preload="none" width="1920" height="1080" poster="media/gameplay.jpg" src="media/gameplay.mp4" aria-label="Jugabilidad de Gran Prize GP: salida, derrapes, saltos, objetos, vista al volante, las seis pistas, los cuatro autos y el podio"></video>
+          <figcaption>Imágenes del juego: derrapes, saltos, objetos y vista al volante en las seis pistas.</figcaption>
         </figure>
         <div class="bloque">
-          <div class="foto"><img src="media/juego.jpg" width="1280" height="720" loading="lazy" alt="Teclado con las teclas del juego señaladas: W y flecha arriba aceleran; S y flecha abajo frenan; A, D y las flechas de los lados giran; Shift derrapa; R vuelve al checkpoint; Esc pausa"></div>
+          <div class="foto"><img src="media/teclado.jpg" width="1280" height="720" loading="lazy" alt="Teclado con las teclas del juego señaladas: W y flecha arriba aceleran; S y flecha abajo frenan; A, D y las flechas de los lados giran; Shift derrapa; Espacio salta; E usa el objeto; C cambia de cámara; R vuelve al checkpoint; Esc pausa"></div>
           <dl class="teclas">
             <div><dt><kbd>W</kbd> <kbd>↑</kbd></dt><dd>Acelerar</dd></div>
             <div><dt><kbd>S</kbd> <kbd>↓</kbd></dt><dd>Frenar y reversa</dd></div>
             <div><dt><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Girar</dd></div>
             <div><dt><kbd>Shift</kbd></dt><dd>Derrapar al girar</dd></div>
+            <div><dt><kbd>Espacio</kbd></dt><dd>Saltar</dd></div>
+            <div><dt><kbd>E</kbd></dt><dd>Usar objeto</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Cambiar de cámara</dd></div>
             <div><dt><kbd>R</kbd></dt><dd>Volver al checkpoint</dd></div>
             <div><dt><kbd>Esc</kbd></dt><dd>Pausa</dd></div>
           </dl>
@@ -154,30 +177,32 @@
       <img src="media/img-353482.jpg" width="1100" height="618" loading="lazy" alt="Rayo Neón en un túnel con flechas azules">
       <div class="ancho">
         <h2 id="t-pista">Pisa a fondo</h2>
-        <p>Prueba el juego en Windows o Android.</p>
+        <p>Prueba el juego en Windows.</p>
         <a class="go" href="#demo">Solicitar demo</a>
       </div>
     </section>
-     <section class =" banda" id = "requisitos" aria-labelledby="t-requisitos">
+    <section class="banda" id="requisitos" aria-labelledby="t-requisitos">
       <div class="ancho">
         <div class="cabeza">
-          <h2 id="t-requistos">Requisitos del Juego</h2>
-          <p> Valores estimados, pedientes de prueba.</p>
-          </div>
-          <h3> Windows</h3>
-          <div class ="tabla" tabindex ="0" role=" region"aria-label="Requisitos de Windows">
-            <table>
-              <thead>
-                <tr><td></td><th scope="col">Mínimos (720p, 30 FPS)</th><th scope="col">Recomendados (1080p, 60 FPS)</th></tr>
-                <tr><th scope= "row"> Sistema</th><td>Windos 10 de 64bits</td><td>Windows 10 u 11 de 64 bits</td></tr>
-             <tr><th scope="row">Procesador</th><td>Core i3 de 4.ª gen. o Ryzen 3 1200</td><td>Core i5 de 8.ª gen. o Ryzen 5 2600</td></tr>
+          <h2 id="t-requisitos">Requisitos del juego</h2>
+          <p>Valores estimados, pendientes de prueba.</p>
+        </div>
+        <h3>Windows</h3>
+        <div class="tabla" tabindex="0" role="region" aria-label="Requisitos para Windows">
+          <table>
+            <thead>
+              <tr><td></td><th scope="col">Mínimos (720p, 30 FPS)</th><th scope="col">Recomendados (1080p, 60 FPS)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sistema</th><td>Windows 10 de 64 bits</td><td>Windows 10 u 11 de 64 bits</td></tr>
+              <tr><th scope="row">Procesador</th><td>Core i3 de 4.ª gen. o Ryzen 3 1200</td><td>Core i5 de 8.ª gen. o Ryzen 5 2600</td></tr>
               <tr><th scope="row">Memoria RAM</th><td>4 GB</td><td>8 GB</td></tr>
               <tr><th scope="row">Gráficos</th><td>Intel HD 4600 (DirectX 11)</td><td>GTX 1050 o RX 560</td></tr>
               <tr><th scope="row">Espacio libre</th><td>1 GB</td><td>2 GB en SSD</td></tr>
             </tbody>
           </table>
         </div>
-        <h3>Android</h3>
+        <h3>Android (próximamente)</h3>
         <div class="tabla" tabindex="0" role="region" aria-label="Requisitos para Android">
           <table>
             <thead>
@@ -194,7 +219,6 @@
         </div>
       </div>
     </section>
-     </section>
 
     <section class="banda rosa" aria-labelledby="t-manera">
       <div class="ancho centro">
@@ -219,7 +243,7 @@
       <form class="caja" id="fd">
         <label>Nombre<input name="nombre" required autocomplete="name"></label>
         <label>Correo<input type="email" name="correo" required autocomplete="email"></label>
-        <label>Plataforma<select name="pl"><option>Windows</option><option>Android</option></select></label>
+        <label>Plataforma<select name="pl"><option>Windows</option><option>Android (próximamente)</option></select></label>
         <button class="go">Solicitar demo</button>
         <p id="okd" role="status"></p>
       </form>
@@ -245,7 +269,7 @@
           <tbody>
             <tr><th scope="row">Fantasma</th><td data-si></td><td data-si></td><td data-si></td></tr>
             <tr><th scope="row">Turbo Fuego, Rayo Neón y Selva 4x4</th><td data-no></td><td data-si></td><td data-si></td></tr>
-            <tr><th scope="row">Pistas</th><td>1</td><td>2</td><td>2</td></tr>
+            <tr><th scope="row">Pistas</th><td>1</td><td>6</td><td>6</td></tr>
             <tr><th scope="row">Colores exclusivos</th><td data-no></td><td data-no></td><td data-si></td></tr>
           </tbody>
           <tfoot>
@@ -289,7 +313,7 @@
       <div class="opcion">
         <h2>Lectura y movimiento</h2>
         <div>
-          <div class="fila"><button data-c="lect" aria-pressed="false">Lectura espaciada</button><button data-c="quieto" aria-pressed="false">Sin movimiento</button></div>
+          <div class="fila"><button data-c="lect" aria-pressed="false">Lectura espaciada</button><button data-c="quieto" aria-pressed="false">Sin movimiento</button><button id="verguia" aria-pressed="true">Personaje guía</button></div>
           <p>Con teclado: <kbd>Tab</kbd> avanza y <kbd>Enter</kbd> activa.</p>
         </div>
       </div>
