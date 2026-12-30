@@ -2,7 +2,8 @@ const A=[["Fantasma","1b","#ff6b7a","Deportivo plateado con luces rojas. Equilib
 ["Turbo Fuego","2b","#ff9a3c","Rojo, con motor a la vista y gran alerón. El más explosivo al arrancar, pero el que más cuesta girar.",[6,8,3]],
 ["Rayo Neón","3b","#6fe0ff","Azul oscuro con turbina y líneas de luz. El más rápido en rectas largas, aunque tarda en llegar.",[7,3,4]],
 ["Selva 4x4","4b","#8ee65a","Todoterreno verde con faros en el techo. No es el más veloz, pero nadie gira mejor.",[4,7,8]]]; // mismas barras que el juego (Catalogo.asset)
-const M={"1bv":"media/1b.mp4","1bj":"media/1b.jpg","2bv":"media/2b.mp4","2bj":"media/2b.jpg","3bv":"media/3b.mp4","3bj":"media/3b.jpg","4bv":"media/4b.mp4","4bj":"media/4b.jpg"},$=i=>document.getElementById(i),N=["Velocidad","Aceleración","Giro"],vs=[...document.querySelectorAll('video')];
+const M={"1bv":"media/1b.mp4","1bj":"media/1b.jpg","2bv":"media/2b.mp4","2bj":"media/2b.jpg","3bv":"media/3b.mp4","3bj":"media/3b.jpg","4bv":"media/4b.mp4","4bj":"media/4b.jpg"},$=i=>document.getElementById(i),N=["Velocidad","Aceleración","Giro"],vs=[$('v')]; // el tráiler y el gameplay tienen sus propios controles
+const clips=[$('vtrailer'),$('gameplay')];clips.forEach(v=>v.onplay=()=>clips.forEach(o=>o!==v&&o.pause())); // solo suena uno a la vez
 let cur=0,enVista=true,on=true;
 function play(){vs.forEach(v=>on&&enVista?v.play().catch(()=>{}):v.pause());$('play').textContent=on?'Pausar videos':'Reproducir videos';document.querySelector('[data-c=quieto]').setAttribute('aria-pressed',!on);document.body.classList.toggle('quieto',!on)}
 let t;
@@ -34,7 +35,7 @@ const TIT={demo:'Solicitar demo',planes:'Planes',ajustes:'Configuración'},PARTE
 // Cambia de página con un fundido, si el navegador puede y el movimiento está activado
 function ruta(){const x=location.hash.slice(1),id=TIT[x]?x:'inicio',cambia=$(id).hidden;
 if(cambia&&on&&document.startViewTransition)document.startViewTransition(()=>mostrar(x,id,true));else mostrar(x,id,cambia)}
-function mostrar(x,id,cambia){Q('.vista').forEach(s=>s.hidden=s.id!=id);document.title=(TIT[id]?TIT[id]+' · ':'')+'Gran Prize GP'+(TIT[id]?'':': carreras arcade');
+function mostrar(x,id,cambia){Q('.vista').forEach(s=>s.hidden=s.id!=id);if(id!='inicio')clips.forEach(v=>v.pause());document.title=(TIT[id]?TIT[id]+' · ':'')+'Gran Prize GP'+(TIT[id]?'':': carreras arcade');
 Q('#menu a').forEach(a=>a.hash=='#'+(PARTES.includes(x)?x:id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));callar();if(PARTES.includes(x))$(x).scrollIntoView();else scrollTo(0,0);
 if(cambia){const h=$(id).querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}} // el lector de pantalla anuncia la página nueva
 function menu(x){$('menu').classList.toggle('abierto',x);$('abrir').setAttribute('aria-expanded',x);$('abrir').textContent=x?'Cerrar':'Menú'}
